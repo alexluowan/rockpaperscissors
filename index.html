@@ -1,0 +1,103 @@
+<html>
+<script>
+
+
+
+function getComputerChoice(){
+
+let computerChoice = Math.floor(Math.random() * 3);
+
+if (computerChoice === 0){
+	console.log("Computer chose Rock");
+	return "rock";
+} else if (computerChoice === 1){
+	 console.log("Computer chose Paper");
+	return "paper"
+} else if (computerChoice === 2) {
+	console.log("Computer chose Scissors")
+	return "scissors";
+}
+}
+
+function getHumanChoice(){
+let humanChoice = prompt ("Rock, Paper, Scissors!").toLowerCase();
+console.log("Human chose " + humanChoice);
+return humanChoice;
+}
+
+
+function playGame(){
+
+
+	let humanScore = 0;
+	let computerScore = 0;
+	let outcome = null;
+
+	function playRound(humanChoice, computerChoice){
+
+	let result = null;
+	
+	if(computerChoice === humanChoice){
+		result = ("It's a Tie!");
+	} 
+	else if (humanChoice == "rock"){
+		if(computerChoice == "paper"){
+		result = ("Paper Beats Rock, Computer Wins ");
+		computerScore++;
+		} else {
+		result = ("Rock Beats Scissors, You Win ");
+		humanScore++;
+		}
+	}
+	else if (humanChoice == "paper"){
+		if(computerChoice == "scissors"){
+		result = ("Scissors Beats Paper, Computer Wins ");
+		computerScore++;
+		} else {
+		result = ("Paper Beats Rock, You Win ");
+		humanScore++;
+		}
+	}
+	else if (humanChoice == "scissors"){
+		if(computerChoice == "rock"){
+		result = ("Rock Beats Scissors, Computer Wins");
+		computerScore++;
+		} else {
+		result = ("Scissors Beats Paper, You Win ");
+		humanScore++;
+		}
+	}
+
+	console.log(result + humanScore + " " + computerScore);
+
+	return;
+}
+
+	for (let i = 0; i < 5; i++){
+	 const humanSelection = getHumanChoice();
+	 const computerSelection = getComputerChoice();
+	 playRound(humanSelection, computerSelection);
+	}
+
+	if(humanScore === computerScore){
+	  	outcome = "Its a Tie!"
+	} else if (humanScore < computerScore) {
+        outcome = "Computer Wins the Whole Game of Rock, Paper, Scissors"
+	} else if (humanScore > computerScore) {
+		outcome = "You Win the Whole Game of Rock, Paper, Scissors"
+	}
+
+	return console.log(outcome);
+}
+
+playGame();
+
+
+
+
+
+
+
+
+</script>
+</html>
